@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Chess — Full Rules</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>♟️ Web Chess</h1>
+      <div class="controls">
+        <button id="newGameBtn">New Game</button>
+        <button id="undoBtn">Undo</button>
+        <button id="redoBtn">Redo</button>
+        <button id="flipBtn">Flip Board</button>
+        <button id="copyFenBtn">Copy FEN</button>
+        <button id="loadFenBtn">Load FEN</button>
+        <input id="fenInput" type="text" placeholder="Paste FEN here and click Load FEN"/>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Chessboard" role="grid"></div>
+        <div class="status">
+          <div><strong>Turn:</strong> <span id="turnText">White</span></div>
+          <div><strong>State:</strong> <span id="stateText">In progress</span></div>
+          <div><strong>Selected:</strong> <span id="selectedText">—</span></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="move-list">
+          <h2>Move List</h2>
+          <ol id="moveList"></ol>
+        </section>
+        <section class="info">
+          <h2>Info</h2>
+          <ul class="info-list">
+            <li>All rules implemented: legal moves, checks, checkmate, stalemate.</li>
+            <li>Special moves: castling, en passant, pawn promotion.</li>
+            <li>Utilities: undo/redo, FEN import/export, flip board.</li>
+            <li>Click a piece, then click a highlighted square to move.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Promotion Modal -->
+  <dialog id="promoDialog">
+    <form method="dialog" class="promo-form">
+      <h3>Choose promotion</h3>
+      <div class="promo-choices">
+        <button value="q">Queen</button>
+        <button value="r">Rook</button>
+        <button value="b">Bishop</button>
+        <button value="n">Knight</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="squareTemplate">
+    <button class="square" role="gridcell" data-square></button>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
